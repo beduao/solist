@@ -1,0 +1,97 @@
+# Projeto Físico de Redes — Laboratório CT-12 (Sala 201)
+
+> **Projeto:** Implantação da Plataforma Local **Solist** para o Grupo de Pesquisa **LEPEL-SE**  
+> **Ambiente:** Laboratório de Informática CT-12 (Sala 201) — Centro Tecnológico (UFES / Campus Goiabeiras)  
+> **Referência Base:** Edital de Seleção Pública nº 011/2025 – FEST (Projeto 1306)  
+> **Última Atualização:** 01/12/2026
+
+---
+
+## 1. Caracterização do Ambiente
+
+A implantação física do serviço **Solist** será realizada exclusivamente no **Laboratório de Informática CT-12 (Sala 201)**, aproveitando toda a infraestrutura civil, elétrica e de cabeamento passivo prevista no Termo de Referência (Edital FEST nº 011/2025) e complementando os ativos de rede, o abrigo físico (Rack) e as estações de trabalho adequadas à operação local.
+
+* **Dimensões e Layout:** Sala retangular com área de **72,63 m²** (`7,26 m × 10,06 m`), pé-direito de **2,90 m** com forro modular mineral removível (facilitando o lançamento e manutenção dos eletrodutos superiores) e climatização por 2 condicionadores de ar piso-teto de 36.000 BTUs.
+* **Densidade de Usuários e Pontos de Rede:** **48 estações de trabalho cabeadas** (47 pesquisadores/estudantes + 1 estação da coordenação/docente), identificadas de **`1201` a `1248`**, somadas a **1 ponto de Access Point Wi-Fi (`WF01`)** no teto, totalizando **49 pontos certificados** de rede local.
+* **Alimentação Elétrica Exclusiva:** Sistema `127/220V`, carga total projetada de `19.076 W`, **96 tomadas 10A** distribuídas no mobiliário (2 por estação) e **circuito elétrico exclusivo `B12` (`1×20A`)** dedicado ao Rack de Telecomunicações.
+* **Link de Entrada (Backbone):** Chegada de **Fibra Óptica** por eletroduto de `1"` no canto superior direito (fundo da sala), diretamente sobre a posição do rack.
+
+### Plantas Consideradas
+* **Planta Baixa Arquitetônica e Layout (CT-12):** ![Planta Baixa CT-12](./imagens/planta-baixa-ct12.png) *(inserir imagem recortada do TR)*
+* **Planta de Infraestrutura e Lançamento de Cabos (Omada):** ![Projeto Físico Omada](./imagens/projeto-fisico-omada-2026-12-01.png) *(inserir exportação do TP-Link Omada)*
+
+---
+
+## 2. Decisão de Engenharia: Adoção do Rack de Piso 32U (19" × 800 mm)
+
+O Edital original apresenta uma divergência interna entre a planta arquitetônica — que anota um **Rack de 32U** — e a planilha orçamentária/lógica, que especifica um **Rack de Parede 24U × 570 mm** fixado a 2,10 m do piso. Para a implantação real do **Solist**, adota-se o **Rack de Piso Fechado 32U (19" × 800 mm de profundidade)** no canto superior direito da sala, pelos seguintes motivos técnicos:
+
+1. **Profundidade para Servidor Dedicado:** Servidores padrão Rack 19" (2U) exigem profundidade útil entre 650 mm e 750 mm, sendo fisicamente incompatíveis com racks de parede de 570 mm.
+2. **Segurança Estrutural para o No-Break (UPS):** Um No-Break senoidal online de 3 kVA (padrão rack 2U) pesa entre 25 kg e 35 kg e deve ser instalado obrigatoriamente na base do rack (`U01–U02`), o que seria inviável em um gabinete suspenso na parede.
+3. **Expansão e Segmentação em Três Camadas:** Com 32U, o rack acomoda com folga os 3 Switches de Acesso, o Switch de Distribuição/Core, o Roteador/Firewall, o DIO, os 3 Patch Panels, os 8 guias horizontais e o servidor do Solist, preservando espaço térmico e reserva de crescimento.
+
+---
+
+## 3. Infraestrutura de Cabeamento Estruturado e Lançamento de Cabos
+
+O lançamento segue a norma **ABNT NBR 14565** em arquitetura híbrida (**Fibra Óptica** no backbone/uplink e **Par Trançado Cat6** no cabeamento horizontal):
+
+* **Cabeamento Horizontal (Acesso):** **689 m** de cabo UTP **Cat6** (capa CM retardante a chamas), terminados em **48 módulos RJ-45 fêmea Cat6** integrados às calhas do mobiliário e conectados às estações por **Patch Cords Cat6 extra flexíveis de 2,50 m** (97 unidades previstas no TR para cobrir mesas, manobra no rack e AP).
+* **Rotas de Eletrodutos (a partir do Rack no canto superior direito):**
+  * **Ramo Esquerdo (Parede Esquerda — 12 pontos `1201` a `1212`):** Eletrodutos de PVC rígido de `1"` (`2×1"`) percorrendo o entreforro superior até a calha da parede esquerda, alimentando as 4 mesas simples em sequência.
+  * **Ramo Central (Ilha Dupla — 24 pontos `1213` a `1236`):** Eletrodutos de PVC rígido de `1"` (`2×1"`) descendo pela extremidade superior da ilha central dupla, distribuindo os cabos pela calha interna central entre os 12 pares de estações frente a frente.
+  * **Ramo Direito (Parede Direita e Coordenação — 12 pontos `1237` a `1248`):** Eletrodutos de `1"` descendo diretamente junto à parede direita, atendendo as 11 estações de alunos (`1238–1248`) e a estação da coordenação (`1237`, acompanhada de ponto HDMI para o projetor de teto).
+  * **Ramo Wireless (Teto — 1 ponto `WF01`):** Eletroduto curto saindo do topo do rack diretamente para o ponto de fixação do Access Point no forro mineral, alimentado via **PoE+** (dispensando tomada elétrica no teto).
+* **Cabeamento Vertical / Uplink (Fibra Óptica):** Fibra Multimodo **OM3/OM4** terminada no **DIO (1U)** com conectores LC Duplex, interligada por cordões ópticos às portas **SFP+ (10 Gbps)** do Roteador/Firewall e do Switch Core/Distribuição.
+
+---
+
+## 4. Layout e Diagrama de Ocupação do Rack de Piso 32U (Escala U)
+
+O layout abaixo aproveita integralmente os acessórios previstos no TR (**8 guias de cabo 1U**, **8 placas cegas 1U**, **2 bandejas fixas 1U**, **1 régua PDU 20A** e **2 Patch Panels 24p**), adicionando 1 Patch Panel 24p (para `WF01` e enlaces do servidor), o DIO, os ativos de rede, o servidor físico do Solist e o No-Break senoidal na base:
+
+```text
++=======================================================================+
+|              SISTEMA DE EXAUSTÃO FORÇADA (TETO DO RACK)               |
++=======================================================================+
+| [U32] | CALHA DE TOMADAS (PDU) 19" 20A - 8T (CIRCUITO DEDICADO B12)   |
+| [U31] | ROTEADOR / FIREWALL DE BORDA (NGFW - WAN FIBRA / SEGURANÇA)   |
+| [U30] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U29] | ====== DIO (DISTRIBUIDOR INTERNO ÓPTICO - 12/24F LC) ======== |
+| [U28] | SWITCH CORE / DISTRIBUIÇÃO LAYER 3 (SFP+ 10G + RJ-45)         |
+| [U27] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U26] | === PATCH PANEL 01 - 24P CAT6 (PONTOS 1201 A 1224 - CT12) === |
+| [U25] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U24] | SWITCH DE ACESSO 01 - 24P GIGABIT + SFP+ (PONTOS 1201 A 1216) |
+| [U23] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U22] | SWITCH DE ACESSO 02 - 24P GIGABIT + SFP+ (PONTOS 1217 A 1232) |
+| [U21] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U20] | === PATCH PANEL 02 - 24P CAT6 (PONTOS 1225 A 1248 - CT12) === |
+| [U19] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U18] | SWITCH DE ACESSO 03 - 24P GIGABIT PoE+ (1233 A 1248 + WF01)   |
+| [U17] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U16] | === PATCH PANEL 03 - 24P CAT6 (WF01 + SERVIDOR / RESERVA) === |
+| [U15] | ----------------- GUIA DE CABO HORIZONTAL 1U ---------------- |
+| [U14] | =============== PLACA CEGA 1U (FLUXO TÉRMICO) =============== |
+| [U13] | BANDEJA FIXA 1U (CONTROLADORA DE REDE OMADA / AUXILIARES)     |
+| [U12] | =============== PLACA CEGA 1U (ESPAÇO RESERVA) ============== |
+| [U11] | =============== PLACA CEGA 1U (ESPAÇO RESERVA) ============== |
+| [U10] |                                                               |
+|       |       SERVIDOR FÍSICO SOLIST (RACK 2U - UBUNTU + DOCKER)      |
+| [U09] |     [Dual-Port NIC LACP 2 Gbps | NGINX + Motor + Grafana]     |
+| [U08] | ============= PLACA CEGA 1U (ISOLAMENTO TÉRMICO) ============ |
+| [U07] | ============== PLACA CEGA 1U (RESERVA EXPANSÃO) ============= |
+| [U06] | ============== PLACA CEGA 1U (RESERVA EXPANSÃO) ============= |
+| [U05] | ============== PLACA CEGA 1U (RESERVA EXPANSÃO) ============= |
+| [U04] | ============== PLACA CEGA 1U (RESERVA EXPANSÃO) ============= |
+| [U03] | BANDEJA FIXA 1U (ACESSO LOCAL / MANUTENÇÃO / PERIFÉRICOS)     |
+| [U02] |                                                               |
+|       |        NO-BREAK (UPS) SENOIDAL ONLINE RACK MOUNT 3 kVA        |
+| [U01] |                       (PESO NA BASE - 2U)                     |
++=======================================================================+
+|      BASE DO RACK DE PISO 32U (RODÍZIOS + PÉS NIVELADORES)            |
+|  ::: ORGANIZADORES VERTICAIS LATERAIS (ESQUERDA E DIREITA) :::        |
++=======================================================================+
+```
+
+> **Justificativa da divisão em 3 Switches de Acesso (24 portas):** O projeto de lógica original do TR prevê apenas 1 Switch de 48 portas, que ficaria 100% saturado já nas 48 bancadas, sem porta para o AP `WF01` nem para expansão. Distribuindo os **49 pontos** em **3 Switches de 24 portas** (`16 + 16 + 17` portas ocupadas), cada equipamento opera com ~30% de margem livre e garante tolerância parcial a falhas.
