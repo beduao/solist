@@ -20,7 +20,7 @@ A rede lógica do Laboratório CT-12 adota o modelo hierárquico em **três cama
 ```mermaid
 graph TD
     WAN((Backbone Externo / Internet)) -->|Fibra Óptica OM3| FW[Borda / Perímetro<br/>Roteador / Firewall NGFW<br/>Zona Externa -> Interna]
-    FW -->|Trunk 10G SFP+<br/>Inspeção L3/L7| DIST[Core / Distribuição - Núcleo Colapsado<br/>Switch L3<br/>Roteamento Inter-VLAN + ACLs]
+    FW -->|Enlace Roteado 10G SFP+<br/>10.12.0.0/30 · Inspeção L3/L7| DIST[Core / Distribuição - Núcleo Colapsado<br/>Switch L3<br/>Roteamento Inter-VLAN + ACLs]
 
     subgraph ZONA_DMZ [VLAN 20 - Servidores / DMZ Local]
         SRV[Servidor Físico Solist 2U<br/>Ubuntu 24.04 + Docker<br/>NGINX 80/443 Web+WS + Motor API 8000<br/>10.12.20.10]
@@ -50,8 +50,8 @@ graph TD
 ```
 
 ### Imagens Versionadas (Cisco Packet Tracer)
-* **Topologia Lógica (Packet Tracer):** ![Projeto Lógico Packet Tracer](./imagens/projeto-logico-ct12-2026-12-01.png) *(inserir imagem exportada do Packet Tracer)*
-* **Diagrama de Segurança e Zonas:** ![Diagrama de Segurança](./imagens/diagrama-seguranca-ct12-2026-12-01.png) *(inserir diagrama de zonas/ACLs)*
+* **Topologia Lógica (Packet Tracer):** ![Projeto Lógico Packet Tracer](./imagens/projeto-logico-ct12-2026-12-02.png) *(inserir imagem exportada do Packet Tracer)*
+* **Diagrama de Segurança e Zonas:** ![Diagrama de Segurança](./imagens/diagrama-seguranca-ct12-2026-12-02.png) *(inserir diagrama de zonas/ACLs)*
 
 ---
 

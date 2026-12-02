@@ -2,14 +2,14 @@
 
 > **Projeto:** Implantação da Plataforma Local **Solist** para um grupo de pesquisa da área de Educação (teoria marxista e pedagogia socialista)  
 > **Ambiente:** Laboratório de Informática CT-12 (Sala 201) — Centro Tecnológico (UFES / Campus Goiabeiras)  
-> **Referência Base:** Edital de Seleção Pública nº 011/2025 – FEST (Projeto 1306)  
+> **Planta de Referência:** Edital de Seleção Pública nº 011/2025 – FEST (Projeto 1306) — usada apenas como base de layout e dimensões  
 > **Última Atualização:** 02/12/2026
 
 ---
 
 ## 1. Caracterização do Ambiente
 
-A implantação física do serviço **Solist** será realizada exclusivamente no **Laboratório de Informática CT-12 (Sala 201)**, aproveitando toda a infraestrutura civil, elétrica e de cabeamento passivo prevista no Termo de Referência (Edital FEST nº 011/2025) e complementando os ativos de rede, o abrigo físico (Rack) e as estações de trabalho adequadas à operação local.
+A implantação física do serviço **Solist** será realizada exclusivamente no **Laboratório de Informática CT-12 (Sala 201)**, tomando como referência de layout e dimensões a planta do Edital FEST nº 011/2025. **Nenhum material é considerado pré-existente:** todo o cabeamento estruturado, a infraestrutura de encaminhamento, os ativos de rede, o rack, o servidor e as estações de trabalho são especificados e orçados neste projeto (ver [`bom.md`](./bom.md)).
 
 * **Dimensões e Layout:** Sala retangular com área de **72,63 m²** (`7,26 m × 10,06 m`), pé-direito de **2,90 m** com forro modular mineral removível (facilitando o lançamento e manutenção dos eletrodutos superiores) e climatização por 2 condicionadores de ar piso-teto de 36.000 BTUs.
 * **Densidade de Usuários e Pontos de Rede:** **48 estações de trabalho cabeadas** (47 pesquisadores/estudantes + 1 estação da coordenação/docente), identificadas de **`1201` a `1248`**, somadas a **1 ponto de Access Point Wi-Fi (`WF01`)** no teto, totalizando **49 pontos certificados** de rede local.
@@ -17,9 +17,9 @@ A implantação física do serviço **Solist** será realizada exclusivamente no
 * **Link de Entrada (Backbone):** Chegada de **Fibra Óptica** por eletroduto de `1"` no canto superior direito (fundo da sala), diretamente sobre a posição do rack.
 
 ### Plantas Consideradas
-* **Planta Baixa Arquitetônica e Layout (CT-12):** recorte da planta do Edital FEST nº 011/2025 — [`imagens/planta-baixa-ct12.png`](./imagens/planta-baixa-ct12.png)
+* **Planta Baixa Arquitetônica e Layout (CT-12):** recorte da planta do Edital FEST nº 011/2025 — [`imagens/planta-baixa-ct12-2026-12-02.png`](./imagens/planta-baixa-ct12-2026-12-02.png)
 
-  ![Planta Baixa CT-12](./imagens/planta-baixa-ct12.png)
+  ![Planta Baixa CT-12](./imagens/planta-baixa-ct12-2026-12-02.png)
 * **Planta de Infraestrutura e Lançamento de Cabos:** trajeto dos eletrodutos do rack até os 48 pontos (`1201`–`1248`) e o `WF01`, versão 2026-12-02 — [`imagens/lancamento-cabos-ct12-2026-12-02.png`](./imagens/lancamento-cabos-ct12-2026-12-02.png) (fonte editável: [`.svg`](./imagens/lancamento-cabos-ct12-2026-12-02.svg))
 
   ![Lançamento de Cabos CT-12](./imagens/lancamento-cabos-ct12-2026-12-02.png)
@@ -30,7 +30,7 @@ A implantação física do serviço **Solist** será realizada exclusivamente no
 
 ## 2. Decisão de Engenharia: Adoção do Rack de Piso 32U (19" × 800 mm)
 
-O Edital original apresenta uma divergência interna entre a planta arquitetônica — que anota um **Rack de 32U** — e a planilha orçamentária/lógica, que especifica um **Rack de Parede 24U × 570 mm** fixado a 2,10 m do piso. Para a implantação real do **Solist**, adota-se o **Rack de Piso Fechado 32U (19" × 800 mm de profundidade)** no canto superior direito da sala, pelos seguintes motivos técnicos:
+A planta de referência (Edital) apresenta uma divergência interna entre a planta arquitetônica — que anota um **Rack de 32U** — e a planilha orçamentária/lógica, que especifica um **Rack de Parede 24U × 570 mm** fixado a 2,10 m do piso. Para a implantação real do **Solist**, adota-se o **Rack de Piso Fechado 32U (19" × 800 mm de profundidade)** no canto superior direito da sala, pelos seguintes motivos técnicos:
 
 1. **Profundidade para Servidor Dedicado:** Servidores padrão Rack 19" (2U) exigem profundidade útil entre 650 mm e 750 mm, sendo fisicamente incompatíveis com racks de parede de 570 mm.
 2. **Segurança Estrutural para o No-Break (UPS):** Um No-Break senoidal online de 3 kVA (padrão rack 2U) pesa entre 25 kg e 35 kg e deve ser instalado obrigatoriamente na base do rack (`U01–U02`), o que seria inviável em um gabinete suspenso na parede.
@@ -42,19 +42,19 @@ O Edital original apresenta uma divergência interna entre a planta arquitetôni
 
 O lançamento segue a norma **ABNT NBR 14565** em arquitetura híbrida (**Fibra Óptica** no backbone/uplink e **Par Trançado Cat6** no cabeamento horizontal):
 
-* **Cabeamento Horizontal (Acesso):** **689 m** de cabo UTP **Cat6** (capa CM retardante a chamas), terminados em **48 módulos RJ-45 fêmea Cat6** integrados às calhas do mobiliário e conectados às estações por **Patch Cords Cat6 extra flexíveis de 2,50 m** (97 unidades previstas no TR para cobrir mesas, manobra no rack e AP).
+* **Cabeamento Horizontal (Acesso):** **689 m** de cabo UTP **Cat6** (capa CM retardante a chamas), terminados em **48 módulos RJ-45 fêmea Cat6** integrados às calhas do mobiliário e conectados às estações por **Patch Cords Cat6 extraflexíveis de 2,50 m** (48 unidades, uma por estação; o cabo do `WF01` termina em conector macho direto no AP) e, no rack, por **Patch Cords Cat6 de 1,50 m** para manobra (52 unidades: 49 pontos + 2 enlaces LACP do servidor + 1 da controladora Omada). Cada tipo de patch cord tem 3 unidades de reserva. O cabo é adquirido em **3 caixas de 305 m** (915 m) para atender os 689 m com reserva técnica.
 * **Rotas de Eletrodutos (a partir do Rack no canto superior direito):**
   * **Ramo Esquerdo (Parede Esquerda — 12 pontos `1201` a `1212`):** Eletrodutos de PVC rígido de `1"` (`2×1"`) percorrendo o entreforro superior até a calha da parede esquerda, alimentando as 4 mesas simples em sequência.
   * **Ramo Central (Ilha Dupla — 24 pontos `1213` a `1236`):** Eletrodutos de PVC rígido de `1"` (`2×1"`) descendo pela extremidade superior da ilha central dupla, distribuindo os cabos pela calha interna central entre os 12 pares de estações frente a frente.
   * **Ramo Direito (Parede Direita e Coordenação — 12 pontos `1237` a `1248`):** Eletrodutos de `1"` descendo diretamente junto à parede direita, atendendo as 11 estações de alunos (`1238–1248`) e a estação da coordenação (`1237`, acompanhada de ponto HDMI para o projetor de teto).
-  * **Ramo Wireless (Teto — 1 ponto `WF01`):** Eletroduto curto saindo do topo do rack diretamente para o ponto de fixação do Access Point no forro mineral, alimentado via **PoE+** (dispensando tomada elétrica no teto).
+  * **Ramo Wireless (Teto — 1 ponto `WF01`):** Eletroduto pelo entreforro saindo do topo do rack até o centro da sala, onde o Access Point é fixado no forro mineral (posição que dá cobertura uniforme às 48 bancadas, conforme o mapa do Omada). O cabo termina em **conector RJ-45 macho** ligado direto ao AP e é alimentado via **PoE+** (dispensando tomada elétrica no teto).
 * **Cabeamento Vertical / Uplink (Fibra Óptica):** Fibra Multimodo **OM3/OM4** terminada no **DIO (1U)** com conectores LC Duplex, interligada por cordões ópticos às portas **SFP+ (10 Gbps)** do Roteador/Firewall e do Switch Core/Distribuição.
 
 ---
 
 ## 4. Layout e Diagrama de Ocupação do Rack de Piso 32U (Escala U)
 
-O layout abaixo aproveita os acessórios previstos no TR (**8 guias de cabo 1U**, **8 placas cegas 1U**, **2 bandejas fixas 1U** e **2 Patch Panels 24p**), adicionando 1 Patch Panel 24p (para `WF01` e enlaces do servidor), o DIO, os ativos de rede, o servidor físico do Solist, o No-Break senoidal na base e uma **régua PDU 19" de 8 tomadas 20A** (U32). A régua de 8 tomadas substitui a calha de 6 tomadas prevista no TR, que não atenderia todos os equipamentos do rack (roteador, 4 switches, servidor com fonte redundante e kit de ventilação):
+O layout abaixo é composto por **8 guias de cabo 1U**, **8 placas cegas 1U**, **2 bandejas fixas 1U**, **3 Patch Panels 24p Cat6** (`PP01`, `PP02` e `PP03` para `WF01` e enlaces do servidor), o DIO, os ativos de rede, o servidor físico do Solist, o No-Break senoidal na base e uma **régua PDU 19" de 8 tomadas 20A** (U32), dimensionada para alimentar o roteador, os 4 switches, o servidor com fonte redundante e o kit de ventilação (todos os itens orçados em [`bom.md`](./bom.md)):
 
 ```text
 +=======================================================================+
@@ -100,4 +100,4 @@ O layout abaixo aproveita os acessórios previstos no TR (**8 guias de cabo 1U**
 +=======================================================================+
 ```
 
-> **Justificativa da divisão em 3 Switches de Acesso (24 portas):** O projeto de lógica original do TR prevê apenas 1 Switch de 48 portas, que ficaria 100% saturado já nas 48 bancadas, sem porta para o AP `WF01` nem para expansão. Distribuindo os **49 pontos** em **3 Switches de 24 portas** (`16 + 16 + 17` portas ocupadas), cada equipamento opera com ~30% de margem livre e garante tolerância parcial a falhas.
+> **Justificativa da divisão em 3 Switches de Acesso (24 portas):** O projeto de lógica da planta de referência (Edital) prevê apenas 1 Switch de 48 portas, que ficaria 100% saturado já nas 48 bancadas, sem porta para o AP `WF01` nem para expansão. Distribuindo os **49 pontos** em **3 Switches de 24 portas** (`16 + 16 + 17` portas ocupadas), cada equipamento opera com ~30% de margem livre e garante tolerância parcial a falhas.

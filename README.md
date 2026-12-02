@@ -21,7 +21,7 @@ O grupo de pesquisa investiga como artefatos culturais, mídias e tecnologias re
 
 1. **Dependência de Plataformas Comerciais:** Aplicações digitais tradicionais operam em servidores fechados de grandes empresas, submetendo os participantes a anúncios, rastreamento de dados, barreiras de pagamento e regras opacas que contradizem a autonomia pedagógica do grupo.
 2. **Instabilidade em Atividades Coletivas:** Quando dezenas de participantes acessam simultaneamente sistemas hospedados na internet externa, oscilações no link externo geram atrasos e desconexões que interrompem as oficinas.
-3. **Lacuna entre Reforma Física e Operação Real:** A reforma prevista no Edital de Seleção Pública nº 011/2025 (FEST) entrega a adequação civil, elétrica, mobiliário e o cabeamento básico nas bancadas da Sala 201 (CT-12), mas **não contempla** os equipamentos ativos de rede, o servidor local, a proteção elétrica dedicada, os computadores das 48 bancadas nem a plataforma digital pronta para uso.
+3. **Ausência de Infraestrutura de Rede e de Equipamentos:** A Sala 201 (CT-12), cuja planta do Edital de Seleção Pública nº 011/2025 (FEST) é usada como referência de layout, não dispõe de cabeamento estruturado, equipamentos ativos de rede, servidor local, proteção elétrica dedicada, computadores para as 48 bancadas nem de uma plataforma digital pronta para uso — tudo precisa ser especificado e adquirido.
 
 A implantação local do **Solist** resolve esses três pontos ao explorar um **paradoxo pedagógico central**: na experiência em tela, os participantes vivenciam uma simulação de escassez de recursos, competição extrema e individualismo — servindo como material empírico imediato para crítica social em sala; nos bastidores, toda a infraestrutura opera de forma coletiva, transparente, auditável e hospedada dentro do próprio laboratório.
 
@@ -31,7 +31,7 @@ A implantação local do **Solist** resolve esses três pontos ao explorar um **
 
 * **Projetar a infraestrutura física e lógica** da rede do Laboratório CT-12 para operar 48 estações cabeadas e dispositivos móveis sem gargalos durante oficinas simultâneas.
 * **Garantir autonomia operacional e privacidade total**, hospedando o **Solist** em um servidor local dedicado, capaz de funcionar integralmente mesmo sem conexão externa à internet.
-* **Assegurar proteção elétrica e continuidade**, adequando o abrigo central para um Rack de Piso 32U com alimentação ininterrupta ligada ao circuito elétrico exclusivo do laboratório.
+* **Assegurar proteção elétrica e continuidade**, implantando um Rack de Piso 32U com alimentação ininterrupta ligada ao circuito elétrico exclusivo do laboratório.
 * **Fornecer automação reprodutível e demonstração prévia**, disponibilizando scripts de implantação padronizada para Linux Ubuntu e um ambiente de teste temporário em nuvem para validação antes da compra dos equipamentos.
 * **Apresentar orçamento transparente**, fundamentado em Atas de Registro de Preços vigentes no Portal Nacional de Contratações Públicas (PNCP).
 
@@ -40,14 +40,14 @@ A implantação local do **Solist** resolve esses três pontos ao explorar um **
 ## 4. Escopo Resumido
 
 ### O que está incluso
-* Projeto físico de rede, layout de ocupação do **Rack de Piso 32U** e aproveitamento do cabeamento estruturado da **Sala 201 (Prédio CT-12)**.
+* Projeto físico de rede, layout de ocupação do **Rack de Piso 32U** e projeto do cabeamento estruturado (Cat6 + fibra óptica) e dos eletrodutos da **Sala 201 (Prédio CT-12)**.
 * Projeto lógico de segmentação da rede, endereçamento, política de segurança e controle de acesso entre áreas.
-* Lista de materiais (BOM) e orçamento referenciado no PNCP para ativos de rede, servidor físico do **Solist**, proteção elétrica, rack de piso, 48 estações de trabalho com periféricos adequados à plataforma e projetor de teto.
+* Lista de materiais (BOM) e orçamento referenciado no PNCP, feito do zero, para ativos de rede, servidor físico do **Solist**, proteção elétrica, rack de piso e acessórios, cabeamento estruturado, eletrodutos, certificação dos 49 pontos, 48 estações de trabalho com periféricos adequados à plataforma e projetor de teto.
 * Arquivos de automação para subida padronizada do **Solist** em servidor Ubuntu e ambiente de demonstração (*Test Drive*) na nuvem.
 * Manual Executivo para a coordenação/setor de compras, Wiki técnica e vídeo demonstrativo.
 
 ### O que não está incluso
-* Obras civis, piso, forro, pintura, climatização, quadro elétrico, mobiliário e lançamento do cabeamento passivo nas bancadas (já contratados no escopo do Edital FEST nº 011/2025).
+* Obras de adequação predial: piso, forro, pintura, climatização, quadro elétrico e mobiliário. O circuito elétrico dedicado ao rack é **pré-requisito** da instalação, a cargo da instituição.
 * Infraestrutura de rede ou equipamentos destinados ao prédio **CT-09 (Sala 101)** — este projeto concentra-se exclusivamente no **Laboratório CT-12**.
 * Contratação de link de internet externa com operadoras ou licenças de softwares proprietários pagos.
 
