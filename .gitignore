@@ -1,0 +1,4 @@
+# Arquivos locais que não fazem parte do projeto
+Claude outputs/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+# Segredos e artefatos locais do /iac
+.env
+nginx/certs/*.pem
+nginx/certs/*.key
+nginx/certs/*.crt

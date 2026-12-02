@@ -1,9 +1,9 @@
 # Projeto Físico de Redes — Laboratório CT-12 (Sala 201)
 
-> **Projeto:** Implantação da Plataforma Local **Solist** para o Grupo de Pesquisa **LEPEL-SE**  
+> **Projeto:** Implantação da Plataforma Local **Solist** para um grupo de pesquisa da área de Educação (teoria marxista e pedagogia socialista)  
 > **Ambiente:** Laboratório de Informática CT-12 (Sala 201) — Centro Tecnológico (UFES / Campus Goiabeiras)  
 > **Referência Base:** Edital de Seleção Pública nº 011/2025 – FEST (Projeto 1306)  
-> **Última Atualização:** 01/12/2026
+> **Última Atualização:** 02/12/2026
 
 ---
 
@@ -17,8 +17,14 @@ A implantação física do serviço **Solist** será realizada exclusivamente no
 * **Link de Entrada (Backbone):** Chegada de **Fibra Óptica** por eletroduto de `1"` no canto superior direito (fundo da sala), diretamente sobre a posição do rack.
 
 ### Plantas Consideradas
-* **Planta Baixa Arquitetônica e Layout (CT-12):** ![Planta Baixa CT-12](./imagens/planta-baixa-ct12.png) *(inserir imagem recortada do TR)*
-* **Planta de Infraestrutura e Lançamento de Cabos (Omada):** ![Projeto Físico Omada](./imagens/projeto-fisico-omada-2026-12-01.png) *(inserir exportação do TP-Link Omada)*
+* **Planta Baixa Arquitetônica e Layout (CT-12):** recorte da planta do Edital FEST nº 011/2025 — [`imagens/planta-baixa-ct12.png`](./imagens/planta-baixa-ct12.png)
+
+  ![Planta Baixa CT-12](./imagens/planta-baixa-ct12.png)
+* **Planta de Infraestrutura e Lançamento de Cabos:** trajeto dos eletrodutos do rack até os 48 pontos (`1201`–`1248`) e o `WF01`, versão 2026-12-02 — [`imagens/lancamento-cabos-ct12-2026-12-02.png`](./imagens/lancamento-cabos-ct12-2026-12-02.png) (fonte editável: [`.svg`](./imagens/lancamento-cabos-ct12-2026-12-02.svg))
+
+  ![Lançamento de Cabos CT-12](./imagens/lancamento-cabos-ct12-2026-12-02.png)
+
+* **Posicionamento dos Equipamentos e Cobertura Wi-Fi (TP-Link Omada Design Hub):** ![Projeto Físico Omada](./imagens/projeto-fisico-omada-2026-12-02.png) *(inserir exportação do Omada)*
 
 ---
 
@@ -48,7 +54,7 @@ O lançamento segue a norma **ABNT NBR 14565** em arquitetura híbrida (**Fibra 
 
 ## 4. Layout e Diagrama de Ocupação do Rack de Piso 32U (Escala U)
 
-O layout abaixo aproveita integralmente os acessórios previstos no TR (**8 guias de cabo 1U**, **8 placas cegas 1U**, **2 bandejas fixas 1U**, **1 régua PDU 20A** e **2 Patch Panels 24p**), adicionando 1 Patch Panel 24p (para `WF01` e enlaces do servidor), o DIO, os ativos de rede, o servidor físico do Solist e o No-Break senoidal na base:
+O layout abaixo aproveita os acessórios previstos no TR (**8 guias de cabo 1U**, **8 placas cegas 1U**, **2 bandejas fixas 1U** e **2 Patch Panels 24p**), adicionando 1 Patch Panel 24p (para `WF01` e enlaces do servidor), o DIO, os ativos de rede, o servidor físico do Solist, o No-Break senoidal na base e uma **régua PDU 19" de 8 tomadas 20A** (U32). A régua de 8 tomadas substitui a calha de 6 tomadas prevista no TR, que não atenderia todos os equipamentos do rack (roteador, 4 switches, servidor com fonte redundante e kit de ventilação):
 
 ```text
 +=======================================================================+

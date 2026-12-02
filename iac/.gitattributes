@@ -1,0 +1,2 @@
+# Garante LF nos arquivos usados dentro dos containers Linux (evita bash\r no Windows)
+* text=auto eol=lf

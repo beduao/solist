@@ -8,12 +8,13 @@
 
 ## 1. O que é e para que serve?
 
-O **Solist** é uma plataforma interativa multiusuário instalada diretamente na rede interna do laboratório para apoiar grupos de pesquisa e docentes — como o **LEPEL-SE** — na realização de oficinas críticas, simulações coletivas e debates sobre cultura digital, escassez de recursos e relações sociais, com total autonomia, privacidade e controle local.
+O **Solist** é uma plataforma interativa multiusuário instalada diretamente na rede interna do laboratório para apoiar grupos de pesquisa e docentes das áreas de **Teoria Crítica, Pedagogia, Arte, Cultura, Educação e Educação Física** na realização de oficinas críticas, simulações coletivas e debates sobre cultura digital, escassez de recursos e relações sociais, com total autonomia, privacidade e controle local.
 
 A plataforma opera sobre um contraste pedagógico direto: enquanto a experiência interativa na tela reproduz dinâmicas de hipercompetição, disputa por recursos limitados e individualismo (oferecendo material concreto para análise crítica em sala), toda a infraestrutura que sustenta a ferramenta é mantida localmente de forma colaborativa, transparente e livre de exploração comercial por grandes corporações de tecnologia.
 
 **Principais benefícios para o grupo de pesquisa e para a instituição:**
 - **Autonomia e Privacidade Total:** Todo o funcionamento ocorre dentro do próprio Laboratório CT-12, sem depender de internet externa para realizar as oficinas, sem anúncios, sem exigência de contas comerciais e sem envio de dados dos participantes para servidores de terceiros.
+- **Transparência e Software Livre:** O **Solist** é distribuído como software livre sob a licença pública **GPL-3.0**, mantendo um link discreto no rodapé para acesso aberto ao código-fonte e auditoria pela comunidade acadêmica — reforçando o compromisso com a autonomia tecnológica e a produção coletiva do conhecimento.
 - **Coerência Pedagógica e Mediação em Sala:** Permite que até 48 participantes vivenciem simultaneamente a mesma dinâmica interativa em tempo real, facilitando o debate imediato conduzido pela coordenação sobre relações sociais, competitividade e produção coletiva da cultura.
 - **Velocidade Instantânea sem Travamentos:** Por rodar fisicamente na rede cabeada do laboratório, o sistema elimina atrasos e quedas comuns em plataformas da internet, garantindo fluidez mesmo com todas as estações conectadas ao mesmo tempo.
 - **Controle e Segurança para o Laboratório:** A rede é organizada em áreas separadas, protegendo o servidor e os equipamentos centrais contra acessos indevidos e mantendo o ambiente estável para o uso contínuo por diferentes turmas e pesquisadores.
@@ -54,15 +55,14 @@ Para que nossa equipe instale o **Solist** e o Laboratório CT-12 opere com as 4
 Antes de adquirir os equipamentos ou agendar a instalação local no Laboratório CT-12, a coordenação do grupo pode testar todas as funcionalidades do **Solist** através do nosso ambiente de demonstração hospedado na nuvem:
 
 - **Link de Acesso (Nuvem):** `[http://INSERIR-IP-OU-DOMINIO-DA-DEMO-AWS]`
-- **Usuário:** `[coordenacao@lepel.demo]` *(ou acesso direto sem senha, caso liberado para avaliação aberta)*
-- **Senha:** `[Solist2026]`
+- **Acesso:** direto pelo navegador — não há login, cadastro nem senha.
 
 ### Roteiro de Avaliação Rápida (3 minutos):
 1. **Tela Inicial e Acesso Democrático:** Ao abrir o link no navegador, observe a tela inicial do **Solist** — o ingresso ocorre em segundos, sem exigir cadastro comercial, assinatura paga ou coleta de dados pessoais dos participantes.
-2. **Simulação Prática (Escassez e Competição):** Escolha um apelido e clique em **Iniciar** para entrar na arena interativa. Movimente-se pelo cenário, colete recursos limitados e observe como a redução progressiva do espaço induz a disputa direta entre os participantes — elemento central para as discussões pedagógicas do grupo.
+2. **Simulação Prática (Escassez e Competição):** Escolha um apelido e clique em **Jogar Solo** para entrar na arena interativa. Movimente-se pelo cenário, colete recursos limitados e observe como a redução progressiva do espaço induz a disputa direta entre os participantes — elemento central para as discussões pedagógicas.
 3. **Teste Coletivo em Tempo Real:** Abra o mesmo link em um segundo computador ou convide outro pesquisador para entrar simultaneamente. Observe a resposta imediata dos comandos em tempo real, demonstrando o desempenho que a plataforma entregará em escala para toda a turma na rede interna do laboratório.
 
-*(Nota: Este ambiente na nuvem é exclusivo para avaliação prévia com dados temporários e é reiniciado automaticamente a cada 24 horas).*
+*(Nota: Este ambiente na nuvem é exclusivo para avaliação prévia.)*
 
 ---
 

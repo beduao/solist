@@ -1,6 +1,6 @@
 # BOM (Bill of Materials) — Laboratório CT-12 (Sala 201)
 
-> **Projeto:** Implantação da Plataforma Local **Solist** para o Grupo de Pesquisa **LEPEL-SE**  
+> **Projeto:** Implantação da Plataforma Local **Solist** para um grupo de pesquisa da área de Educação (teoria marxista e pedagogia socialista)  
 > **Base de Cotação:** Planilha exportada do **TP-Link Omada** + **Atas de Registro de Preços Vigentes (PNCP)**  
 > **Última Atualização:** 01/12/2026
 
@@ -64,5 +64,5 @@ Os itens abaixo já constam contratados na Seção `2.17` (Cabeamento Estruturad
 | `2.17.8` | Guia de Cabos Fechado Horizontal Padrão 19" (1U) | `8 unid.` | Incluso na obra (R$ 0,00) |
 | `2.17.9` | Painel de Fechamento Frontal / Placa Cega (1U) | `8 unid.` | Incluso na obra (R$ 0,00) |
 | `2.17.10` | Bandeja Simples Fixa 1U × 290 mm (carga máx. 20 kg) | `2 unid.` | Incluso na obra (R$ 0,00) |
-| `2.17.7` | Calha com 6 Tomadas 20A padrão 19" | `1 unid.` | Incluso na obra (R$ 0,00) |
+| `2.17.7` | Calha com 6 Tomadas 20A padrão 19" | `1 unid.` | Incluso na obra (R$ 0,00) — **não utilizada no rack**: substituída pela régua PDU de 8 tomadas (seção 2), que atende todos os equipamentos |
 | `2.17.19` | Link de entrada — fibra ou cabo Cat6 | `15 unid.` | Incluso na obra (R$ 0,00) |

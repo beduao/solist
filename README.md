@@ -1,7 +1,7 @@
 # Solist — Projeto de Infraestrutura de Rede e Implantação Local (Laboratório CT-12)
 
 > **Responsável Técnica:** Beatriz Oliveira Eduão  
-> **Público-Alvo / Cliente:** Grupo de Pesquisa LEPEL-SE (Teoria Marxista e Pedagogia Socialista)  
+> **Público-Alvo / Cliente:** Grupo de pesquisa da área de Educação (teoria marxista e pedagogia socialista)  
 > **Ambiente de Implantação:** Laboratório de Informática Multiusuários — Sala 201 (Prédio CT-12)  
 > **Status do Projeto:** Especificação Executiva, Projeto Físico/Lógico e Orçamento (PNCP)
 
@@ -11,13 +11,13 @@
 
 Este repositório documenta o projeto completo de infraestrutura de rede local e a implantação da solução **Solist** no Laboratório CT-12 (Sala 201), com capacidade para **48 estações de trabalho simultâneas** (47 pesquisadores/estudantes e 1 estação de coordenação) e cobertura sem fio dedicada.
 
-O **Solist** é uma plataforma interativa multiusuário instalada localmente para apoiar oficinas pedagógicas, experimentos sociais e debates críticos conduzidos pelo **LEPEL-SE** nas linhas de *Arte, Cultura, Educação e Marxismo*, *Novas Pedagogias e Relações Político-Sociais*, *Psicologia Histórico-Cultural* e *Educação Física*. A proposta transforma o laboratório em um espaço autônomo de vivência e análise sobre a cultura digital contemporânea — livre de plataformas comerciais fechadas, mensalidades em nuvem ou coleta de dados por grandes corporações.
+O **Solist** é uma plataforma interativa multiusuário instalada localmente para apoiar oficinas pedagógicas, experimentos sociais e debates críticos conduzidos pelo grupo de pesquisa nas linhas de *Arte, Cultura, Educação e Marxismo*, *Novas Pedagogias e Relações Político-Sociais*, *Psicologia Histórico-Cultural* e *Educação Física*. A proposta transforma o laboratório em um espaço autônomo de vivência e análise sobre a cultura digital contemporânea — livre de plataformas comerciais fechadas, mensalidades em nuvem ou coleta de dados por grandes corporações.
 
 ---
 
 ## 2. Contexto e Problema de Negócio
 
-O grupo **LEPEL-SE** investiga como artefatos culturais, mídias e tecnologias reproduzem relações sociais e de produção. Contudo, ao levar dinâmicas digitais interativas para a prática formativa em laboratório, pesquisadores e docentes enfrentam três entraves recorrentes:
+O grupo de pesquisa investiga como artefatos culturais, mídias e tecnologias reproduzem relações sociais e de produção. Contudo, ao levar dinâmicas digitais interativas para a prática formativa em laboratório, pesquisadores e docentes enfrentam três entraves recorrentes:
 
 1. **Dependência de Plataformas Comerciais:** Aplicações digitais tradicionais operam em servidores fechados de grandes empresas, submetendo os participantes a anúncios, rastreamento de dados, barreiras de pagamento e regras opacas que contradizem a autonomia pedagógica do grupo.
 2. **Instabilidade em Atividades Coletivas:** Quando dezenas de participantes acessam simultaneamente sistemas hospedados na internet externa, oscilações no link externo geram atrasos e desconexões que interrompem as oficinas.
@@ -75,7 +75,7 @@ Na prática, a nova rede do Laboratório CT-12 funciona de maneira organizada e 
 
 | Diretório / Arquivo | Conteúdo |
 | :--- | :--- |
-| [`MANUAL-EXECUTIVO.md`](./MANUAL-EXECUTIVO.md) | Documento comercial e executivo do **Solist** voltado à coordenação do LEPEL-SE e ao setor de compras, com link para teste na nuvem. |
+| [`MANUAL-EXECUTIVO.md`](./MANUAL-EXECUTIVO.md) | Documento comercial e executivo do **Solist** voltado à coordenação do grupo de pesquisa e ao setor de compras, com link para teste na nuvem. |
 | [`/docs`](./docs/) | Documentação técnica completa: [`projeto-fisico.md`](./docs/projeto-fisico.md), [`projeto-logico.md`](./docs/projeto-logico.md), [`bom.md`](./docs/bom.md), plantas, diagramas versionados e planilha orçamentária (PNCP). |
 | [`/iac`](./iac/) | Manual técnico de implantação e arquivos de automação para subir o ambiente do **Solist** de forma padronizada. |
 | [`/landing-page`](./landing-page/) | Wiki da solução, guia passo a passo de instalação em Ubuntu, roteiro de comandos básicos de teste e vídeo de demonstração. |

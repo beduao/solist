@@ -1,0 +1,207 @@
+# =============================================================================
+#  Solist — Docker Compose (v2)
+#  Mesmo arquivo para os dois cenários:
+#    - Test Drive na AWS EC2 (Ubuntu 24.04, t3.small ou t3.micro + swap)
+#    - Produção no Laboratório CT-12 (servidor 10.12.20.10, VLAN 20)
+#  A diferença entre eles fica toda no arquivo .env (ver .env.example).
+#
+#  Subir:            cp .env.example .env && docker compose up -d --build
+#  Monitoramento:    docker compose --profile monitoring up -d
+# =============================================================================
+
+name: ${COMPOSE_PROJECT_NAME:-solist}
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+# Argumentos de build compartilhados pelas duas imagens
+x-build-args: &build-args
+  SUROI_REPO: ${SUROI_REPO:-https://github.com/HasangerGames/suroi.git}
+  SUROI_REF: ${SUROI_REF:-bdea05766a31a6a8a14665125c8c116626784d52}
+  SOLIST_PUBLIC_HOST: ${SOLIST_PUBLIC_HOST:-auto}
+  SOLIST_PUBLIC_SCHEME: ${SOLIST_PUBLIC_SCHEME:-http}
+  SOLIST_REGION_NAME: ${SOLIST_REGION_NAME:-Servidor Local Solist}
+  SOLIST_SOURCE_URL: ${SOLIST_SOURCE_URL:-https://github.com/beduao/solist}
+  SOLIST_ORG_NAME: ${SOLIST_ORG_NAME:-Laboratório CT-12}
+  SOLIST_DEFAULT_LANGUAGE: ${SOLIST_DEFAULT_LANGUAGE:-br}
+  SPRITESHEET_SPEED: ${SPRITESHEET_SPEED:-fast}
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # Motor em tempo real + API (Bun). Porta 8000 = API/WebSocket de equipes.
+  # As partidas escutam em 8001..(8000+SOLIST_MAX_GAMES) somente na rede
+  # interna do Docker; o navegador chega até elas pelo NGINX (/game/N/play).
+  # ---------------------------------------------------------------------------
+  solist-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+      args: *build-args
+    image: solist/app:${SOLIST_IMAGE_TAG:-latest}
+    container_name: solist-app
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      SOLIST_MAX_GAMES: ${SOLIST_MAX_GAMES:-2}
+      SOLIST_MAX_PLAYERS_PER_GAME: ${SOLIST_MAX_PLAYERS_PER_GAME:-80}
+      SOLIST_TEAM_MODE: ${SOLIST_TEAM_MODE:-solo}
+      SOLIST_MAP: ${SOLIST_MAP:-normal}
+      SOLIST_MAX_CONN_PER_IP: ${SOLIST_MAX_CONN_PER_IP:-}
+    ports:
+      - "${SOLIST_BIND_IP:-0.0.0.0}:8000:8000"
+    networks:
+      - solist-net
+    logging: *default-logging
+    stop_grace_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # NGINX: frontend estático Solist + proxy reverso HTTP/WebSocket
+  # ---------------------------------------------------------------------------
+  solist-nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+      args: *build-args
+    image: solist/web:${SOLIST_IMAGE_TAG:-latest}
+    container_name: solist-nginx
+    restart: unless-stopped
+    depends_on:
+      solist-app:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      SOLIST_SERVER_NAME: ${SOLIST_SERVER_NAME:-_}
+      SOLIST_FORCE_HTTPS: ${SOLIST_FORCE_HTTPS:-false}
+      SOLIST_TLS_CN: ${SOLIST_TLS_CN:-solist.ct12.local}
+      SOLIST_TLS_SAN: ${SOLIST_TLS_SAN:-DNS:solist.ct12.local,IP:10.12.20.10}
+    ports:
+      - "${SOLIST_BIND_IP:-0.0.0.0}:80:80"
+      - "${SOLIST_BIND_IP:-0.0.0.0}:443:443"
+    volumes:
+      # Editar a config sem rebuild: docker compose restart solist-nginx
+      - ./nginx/default.conf:/etc/nginx/templates/default.conf.template:ro
+      # HTTPS opcional: coloque fullchain.pem e privkey.pem nesta pasta
+      - ./nginx/certs:/etc/nginx/certs:ro
+    networks:
+      - solist-net
+    logging: *default-logging
+
+  # ===========================================================================
+  # MONITORAMENTO (opcional) — só sobe com:  docker compose --profile monitoring up -d
+  # Não roda por padrão para não consumir RAM na EC2 durante a demo.
+  # No CT-12, publique as portas apenas no IP/rota da gerência (VLAN 10) ou
+  # em 127.0.0.1 + túnel SSH (ver README, seção Monitoramento).
+  # ===========================================================================
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: solist-prometheus
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}
+    configs:
+      - source: prometheus_config
+        target: /etc/prometheus/prometheus.yml
+    volumes:
+      - prometheus-data:/prometheus
+    ports:
+      - "${MONITORING_BIND_IP:-127.0.0.1}:9090:9090"
+    networks:
+      - solist-net
+    logging: *default-logging
+
+  grafana:
+    image: grafana/grafana-oss:12.1.0
+    container_name: solist-grafana
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-troque-esta-senha}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_USERS_DEFAULT_LANGUAGE: pt-BR
+    configs:
+      - source: grafana_datasource
+        target: /etc/grafana/provisioning/datasources/prometheus.yml
+    volumes:
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "${MONITORING_BIND_IP:-127.0.0.1}:3000:3000"
+    networks:
+      - solist-net
+    logging: *default-logging
+
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    container_name: solist-node-exporter
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    pid: host
+    command:
+      - --path.rootfs=/host
+      - --collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)
+    volumes:
+      - /:/host:ro,rslave
+    networks:
+      - solist-net
+    logging: *default-logging
+
+  nginx-exporter:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    container_name: solist-nginx-exporter
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    depends_on:
+      - solist-nginx
+    command:
+      - --nginx.scrape-uri=http://solist-nginx:8080/stub_status
+    networks:
+      - solist-net
+    logging: *default-logging
+
+networks:
+  solist-net:
+    name: solist-net
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+configs:
+  prometheus_config:
+    content: |
+      global:
+        scrape_interval: 15s
+        evaluation_interval: 15s
+      scrape_configs:
+        - job_name: prometheus
+          static_configs:
+            - targets: ["localhost:9090"]
+        - job_name: node            # CPU, RAM, disco e tráfego da interface (bond LACP)
+          static_configs:
+            - targets: ["node-exporter:9100"]
+        - job_name: nginx           # conexões ativas (inclui WebSockets)
+          static_configs:
+            - targets: ["nginx-exporter:9113"]
+  grafana_datasource:
+    content: |
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          access: proxy
+          url: http://prometheus:9090
+          isDefault: true
