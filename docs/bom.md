@@ -108,6 +108,16 @@ Nenhum material é considerado pré-existente: a planta do Edital FEST nº 011/2
 | — | Licenças de software (Ubuntu, Docker, NGINX, Bun, Solist — software livre) | R$ 0,00 |
 | | **Total geral** | **R$ 261.010,59** |
 
+**Como ler o total.** O orçamento cobre o laboratório completo, e dá para separar em duas partes:
+
+| Parte | Seções | Valor (R$) |
+| :--- | :---: | ---: |
+| Infraestrutura de rede e servidor (ativos, servidor, rack, energia e cabeamento) | 1, 2 e 4 | R$ 85.640,13 |
+| Estações de trabalho e sala (48 conjuntos + 2 reservas, projetor, suporte e cabo HDMI) | 3 | R$ 175.370,46 |
+| **Total geral** | | **R$ 261.010,59** |
+
+Quem já dispõe dos computadores e do projetor investe apenas na primeira parte.
+
 > **Fora do orçamento de TI:** obras de adequação predial (piso, forro, pintura, climatização, quadro elétrico e mobiliário). O **circuito elétrico dedicado ao rack** é **pré-requisito** da instalação e deve ser providenciado pela instituição.
 
 > **Observação:** atas sem adesão permitida (*Adesão: Não*) servem como **referência de preço** — a aquisição exige adesão autorizada pelo órgão gerenciador ou licitação própria.
