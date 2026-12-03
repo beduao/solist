@@ -11,7 +11,7 @@ Este roteiro reúne os comandos básicos para validar, passo a passo, se a impla
 No servidor (ou na instância AWS), entre na pasta de automação, crie o arquivo de variáveis e construa/suba os containers:
 
 ```bash
-cd solist/iac
+cd lab-redes-turma1-2026-2-repo-beduao/iac
 cp .env.example .env
 docker compose up -d --build
 ```
@@ -25,7 +25,7 @@ docker compose up -d --build
 Confirme que todos os containers da stack (`solist-app` e `solist-nginx`) estão no estado **`Up (healthy)`** e sem reinícios contínuos:
 
 ```bash
-cd solist/iac
+cd lab-redes-turma1-2026-2-repo-beduao/iac
 docker compose ps
 ```
 

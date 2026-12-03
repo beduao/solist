@@ -51,7 +51,7 @@ RUN git init -q . \
 ARG SOLIST_PUBLIC_HOST=auto
 ARG SOLIST_PUBLIC_SCHEME=http
 ARG SOLIST_REGION_NAME="Servidor Local Solist"
-ARG SOLIST_SOURCE_URL=https://github.com/beduao/solist
+ARG SOLIST_SOURCE_URL=https://github.com/DCOMP-UFS/lab-redes-turma1-2026-2-repo-beduao
 ARG SOLIST_ORG_NAME="Laboratório CT-12"
 ARG SOLIST_DEFAULT_LANGUAGE=br
 

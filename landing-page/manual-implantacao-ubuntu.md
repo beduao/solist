@@ -32,6 +32,7 @@ sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-solist.conf && sudo sysctl --system
 free -h
 ```
 
@@ -57,7 +58,7 @@ echo \
 sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
-# Permite executar comandos docker sem sudo (reabra o terminal após o comando)
+# Permite executar comandos docker sem sudo (o newgrp aplica o grupo na hora, sem reabrir o terminal)
 sudo usermod -aG docker $USER
 newgrp docker
 ```
@@ -82,7 +83,7 @@ sudo ufw allow 22/tcp comment 'SSH Gerencia'
 sudo ufw allow 80/tcp comment 'Solist HTTP/WS (NGINX)'
 sudo ufw allow 443/tcp comment 'Solist HTTPS/WSS (NGINX)'
 sudo ufw allow 8000/tcp comment 'Solist API/Diagnostico'
-sudo ufw enable
+sudo ufw --force enable   # --force evita a pergunta (y/n) em sessões SSH; na AWS este passo é opcional (o Security Group já filtra)
 sudo ufw status verbose
 ```
 
@@ -95,8 +96,8 @@ sudo ufw status verbose
 Clone o repositório oficial do projeto e entre no diretório `/iac`, onde estão os manifestos de automação (`Dockerfile`, `docker-compose.yml`, `nginx/default.conf` e `scripts/apply-whitelabel.sh`):
 
 ```bash
-git clone https://github.com/beduao/solist.git
-cd solist/iac
+git clone https://github.com/DCOMP-UFS/lab-redes-turma1-2026-2-repo-beduao.git
+cd lab-redes-turma1-2026-2-repo-beduao/iac
 ```
 
 Copie o arquivo de variáveis de exemplo. Os valores padrão funcionam **sem edição** tanto na AWS quanto no CT-12 (`SOLIST_PUBLIC_HOST=auto`), mas você pode editar o `.env` para ajustar capacidade (`SOLIST_MAX_GAMES`), `SOLIST_BIND_IP` ou HTTPS:

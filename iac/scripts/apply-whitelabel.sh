@@ -34,7 +34,7 @@ ORG="${SOLIST_ORG_NAME:-Laboratório CT-12}"
 PUBLIC_HOST="${SOLIST_PUBLIC_HOST:-auto}"
 PUBLIC_SCHEME="${SOLIST_PUBLIC_SCHEME:-http}"
 REGION_NAME="${SOLIST_REGION_NAME:-Servidor Local Solist}"
-SOURCE_URL="${SOLIST_SOURCE_URL:-https://github.com/beduao/solist}"
+SOURCE_URL="${SOLIST_SOURCE_URL:-https://github.com/DCOMP-UFS/lab-redes-turma1-2026-2-repo-beduao}"
 DEFAULT_LANG="${SOLIST_DEFAULT_LANGUAGE:-br}"   # br = Português (Brasil); en, es...
 
 CLIENT="$SRC_DIR/client"

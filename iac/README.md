@@ -96,7 +96,7 @@ O NGINX resolve `solist-app` pelo DNS interno do Docker a cada 10 s; por isso el
 | `SOLIST_REGION_NAME` *(build)* | `Laboratório CT-12` | Nome no seletor de servidor da tela inicial. |
 | `SOLIST_ORG_NAME` *(build)* | `Laboratório CT-12` | Autor da notícia de boas-vindas e texto das metatags. |
 | `SOLIST_DEFAULT_LANGUAGE` *(build)* | `br` | Idioma inicial da interface (`br` = português do Brasil). |
-| `SOLIST_SOURCE_URL` *(build)* | `https://github.com/beduao/solist` | Link “código-fonte (GPL-3.0)” do rodapé. |
+| `SOLIST_SOURCE_URL` *(build)* | `https://github.com/DCOMP-UFS/lab-redes-turma1-2026-2-repo-beduao` | Link “código-fonte (GPL-3.0)” do rodapé. |
 | `SOLIST_MAX_GAMES` | `2` | Partidas simultâneas (≈100 MB de RAM cada). AWS: 1–2 · CT-12: 4–5. |
 | `SOLIST_MAX_PLAYERS_PER_GAME` | `80` | 48 estações + Wi-Fi cabem numa partida. |
 | `SOLIST_TEAM_MODE` / `SOLIST_MAP` | `solo` / `normal` | `duo`, `squad`; mapas em `server/src/data/maps.ts`. |
@@ -182,8 +182,8 @@ free -h
 Instale Docker Engine + Compose v2 pelo repositório oficial (passo 2 do [manual de implantação no Ubuntu](../landing-page/manual-implantacao-ubuntu.md)). O Compose precisa ser **≥ 2.23** (o arquivo usa `configs.content` no perfil de monitoramento). Confira com `docker compose version`.
 
 ```bash
-git clone https://github.com/beduao/solist.git
-cd solist/iac
+git clone https://github.com/DCOMP-UFS/lab-redes-turma1-2026-2-repo-beduao.git
+cd lab-redes-turma1-2026-2-repo-beduao/iac
 cp .env.example .env
 docker compose up -d --build          # 1º build: alguns minutos (baixa imagens + compila o cliente)
 docker compose ps
@@ -248,7 +248,7 @@ Substitua `<IP>` pelo IP público da EC2, `10.12.20.10` ou `solist.ct12.local`.
 
 | # | Comando | Resultado esperado |
 |---|---|---|
-| 1 | `cd iac && cp .env.example .env && docker compose up -d --build` | termina com `solist-app Healthy` e `solist-nginx Started` |
+| 1 | `cd ~/lab-redes-turma1-2026-2-repo-beduao/iac && cp .env.example .env && docker compose up -d --build` | termina com `solist-app Healthy` e `solist-nginx Started` |
 | 2 | `docker compose ps` | `solist-app` e `solist-nginx` em `Up … (healthy)` |
 | 3 | `curl -I http://<IP>` | `HTTP/1.1 200 OK` |
 | 4 | `curl -s http://<IP> \| grep -i "<title>"` | `<title>Solist — Plataforma Local de Simulação Socioeconômica e Práxis Pedagógica</title>` |
