@@ -43,5 +43,5 @@ Para operar com latência inferior a 1 ms na rede local do laboratório (`10.12.
 
 Assista abaixo à demonstração prática do funcionamento do **Solist**, apresentando a proposta pedagógica, a arquitetura em execução no Ubuntu e o teste em tempo real:
 
-> 🎬 **Link do Vídeo:** `[INSERIR LINK DO VÍDEO NO YOUTUBE (NÃO LISTADO) OU GOOGLE DRIVE]`  
-> *(Duração aproximada: 2 a 3 minutos — Apresentação: Beatriz Oliveira Eduão)*
+> 🎬 **Link do Vídeo:** [https://www.youtube.com/watch?v=iFnnha_K68s](https://www.youtube.com/watch?v=iFnnha_K68s) *(YouTube, não listado)*  
+> *(Duração aproximada: 5 minutos — Apresentação: Beatriz Oliveira Eduão)*

@@ -24,7 +24,8 @@ A implantação física do serviço **Solist** será realizada exclusivamente no
 
   ![Lançamento de Cabos CT-12](./imagens/lancamento-cabos-ct12-2026-12-02.png)
 
-* **Posicionamento dos Equipamentos e Cobertura Wi-Fi (TP-Link Omada Design Hub):** ![Projeto Físico Omada](./imagens/projeto-fisico-omada-2026-12-02.png) *(inserir exportação do Omada)*
+* **Posicionamento dos Equipamentos e Cobertura Wi-Fi (TP-Link Omada Design Hub):** ![Projeto Físico Omada](./imagens/projeto-fisico-omada-2026-12-02.png)
+  Mapa de calor da banda de 5 GHz com o AP `WF01` (EAP653) no centro da sala: sinal forte (≈ −46 dBm, melhor que −65 dBm) em todas as bancadas. Planilha completa do Omada, com as bandas de 2,4/5/6 GHz e a topologia: [`planilhas/omada-solist-ct12-2026-12-02.xlsx`](./planilhas/omada-solist-ct12-2026-12-02.xlsx).
 
 ---
 
@@ -45,8 +46,8 @@ O lançamento segue a norma **ABNT NBR 14565** em arquitetura híbrida (**Fibra 
 * **Cabeamento Horizontal (Acesso):** **689 m** de cabo UTP **Cat6** (capa CM retardante a chamas), terminados em **48 módulos RJ-45 fêmea Cat6** integrados às calhas do mobiliário e conectados às estações por **Patch Cords Cat6 extraflexíveis de 2,50 m** (48 unidades, uma por estação; o cabo do `WF01` termina em conector macho direto no AP) e, no rack, por **Patch Cords Cat6 de 1,50 m** para manobra (52 unidades: 49 pontos + 2 enlaces LACP do servidor + 1 da controladora Omada). Cada tipo de patch cord tem 3 unidades de reserva. O cabo é adquirido em **3 caixas de 305 m** (915 m) para atender os 689 m com reserva técnica.
 * **Rotas de Eletrodutos (a partir do Rack no canto superior direito):**
   * **Ramo Esquerdo (Parede Esquerda — 12 pontos `1201` a `1212`):** Eletrodutos de PVC rígido de `1"` (`2×1"`) percorrendo o entreforro superior até a calha da parede esquerda, alimentando as 4 mesas simples em sequência.
-  * **Ramo Central (Ilha Dupla — 24 pontos `1213` a `1236`):** Eletrodutos de PVC rígido de `1"` (`2×1"`) descendo pela extremidade superior da ilha central dupla, distribuindo os cabos pela calha interna central entre os 12 pares de estações frente a frente.
-  * **Ramo Direito (Parede Direita e Coordenação — 12 pontos `1237` a `1248`):** Eletrodutos de `1"` descendo diretamente junto à parede direita, atendendo as 11 estações de alunos (`1238–1248`) e a estação da coordenação (`1237`, acompanhada de ponto HDMI para o projetor de teto).
+  * **Ramo Central (Ilha Dupla — 24 pontos `1213` a `1236`):** Eletrodutos de PVC rígido de `1"` (`2×1"`) descendo pela extremidade superior da ilha central dupla, distribuindo os cabos pela calha interna central entre os 12 pares de estações frente a frente (numeração alternada por fileira, conforme o TR: ímpares à esquerda e pares à direita, de `1213`/`1214` junto ao rack até `1235`/`1236`).
+  * **Ramo Direito (Parede Direita e Coordenação — 12 pontos `1237` a `1248`):** Eletrodutos de `1"` descendo diretamente junto à parede direita, atendendo as 11 estações de alunos (`1248` junto ao rack, descendo até `1238`) e a estação da coordenação (`1237`, acompanhada de ponto HDMI para o projetor de teto).
   * **Ramo Wireless (Teto — 1 ponto `WF01`):** Eletroduto pelo entreforro saindo do topo do rack até o centro da sala, onde o Access Point é fixado no forro mineral (posição que dá cobertura uniforme às 48 bancadas, conforme o mapa do Omada). O cabo termina em **conector RJ-45 macho** ligado direto ao AP e é alimentado via **PoE+** (dispensando tomada elétrica no teto).
 * **Cabeamento Vertical / Uplink (Fibra Óptica):** Fibra Multimodo **OM3/OM4** terminada no **DIO (1U)** com conectores LC Duplex, interligada por cordões ópticos às portas **SFP+ (10 Gbps)** do Roteador/Firewall e do Switch Core/Distribuição.
 
@@ -92,7 +93,7 @@ O layout abaixo é composto por **8 guias de cabo 1U**, **8 placas cegas 1U**, *
 | [U04] | ============== PLACA CEGA 1U (RESERVA EXPANSÃO) ============= |
 | [U03] | BANDEJA FIXA 1U (ACESSO LOCAL / MANUTENÇÃO / PERIFÉRICOS)     |
 | [U02] |                                                               |
-|       |        NO-BREAK (UPS) SENOIDAL ONLINE RACK MOUNT 3 kVA        |
+|       |           NO-BREAK (UPS) SENOIDAL RACK MOUNT 3 kVA            |
 | [U01] |                       (PESO NA BASE - 2U)                     |
 +=======================================================================+
 |      BASE DO RACK DE PISO 32U (RODÍZIOS + PÉS NIVELADORES)            |

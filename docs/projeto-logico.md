@@ -52,7 +52,8 @@ graph TD
 ### Imagens Versionadas (Cisco Packet Tracer)
 * **Topologia Lógica (Packet Tracer):** ![Projeto Lógico Packet Tracer](./imagens/projeto-logico-ct12-2026-12-02.png)
   Arquivo do simulador: [`imagens/projeto-logico-ct12-2026-12-02.pkt`](./imagens/projeto-logico-ct12-2026-12-02.pkt) · configurações dos equipamentos, equivalências de modelos e testes: [`packet-tracer/`](./packet-tracer/README.md)
-* **Diagrama de Segurança e Zonas:** ![Diagrama de Segurança](./imagens/diagrama-seguranca-ct12-2026-12-02.png) *(inserir diagrama de zonas/ACLs)*
+* **Diagrama de Segurança e Zonas:** ![Diagrama de Segurança](./imagens/diagrama-seguranca-ct12-2026-12-02.png)
+  Fonte editável (draw.io, ícones Cisco): [`imagens/diagrama-seguranca-ct12-2026-12-02.drawio`](./imagens/diagrama-seguranca-ct12-2026-12-02.drawio)
 
 ---
 
