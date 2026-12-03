@@ -1,0 +1,205 @@
+! ============================================================
+! CORE-L3 (Cisco 3650-24PS) - representa o SG3428X Core/Distribuicao
+! Camada: Core / Distribuicao (nucleo colapsado)
+! ANTES DE COLAR: aba Physical -> arraste AC-POWER-SUPPLY para o slot
+! vazio de fonte (o 3650 vem desligado no Packet Tracer).
+! ============================================================
+enable
+configure terminal
+hostname CORE-L3
+no ip domain-lookup
+ip domain-name ct12.local
+enable secret Solist@CT12
+username admin privilege 15 secret Solist@CT12
+!
+vtp mode transparent
+vlan 10
+ name VLAN_GERENCIA
+vlan 20
+ name VLAN_SERVIDORES
+vlan 30
+ name VLAN_USUARIOS
+vlan 40
+ name VLAN_WIFI
+vlan 99
+ name VLAN_BLACKHOLE
+exit
+!
+ip routing
+ipv6 unicast-routing
+!
+! ---------- Enlace roteado com a borda (nao e trunk) ----------
+interface GigabitEthernet1/0/1
+ description Enlace roteado 10.12.0.0/30 para FW-BORDA
+ no switchport
+ ip address 10.12.0.2 255.255.255.252
+ no shutdown
+!
+! ---------- Trunks para os switches de acesso ----------
+interface range GigabitEthernet1/0/2 - 4
+ description Trunk para SW-ACESSO-01/02/03 (fibra 10G no projeto real)
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,30,40,99
+ switchport nonegotiate
+ no shutdown
+!
+! ---------- Servidor e gerencia ----------
+interface GigabitEthernet1/0/5
+ description SRV-SOLIST (no projeto real: 2 portas em LACP)
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet1/0/7
+ description OC200 - Controladora Omada
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet1/0/8
+ description PC-ADMIN (gerencia)
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+!
+! ---------- Portas sem uso: VLAN 99 e desligadas ----------
+interface range GigabitEthernet1/0/6 , GigabitEthernet1/0/9 - 24
+ switchport mode access
+ switchport access vlan 99
+ shutdown
+!
+! ---------- Gateways (SVIs) ----------
+interface Vlan10
+ description Gateway VLAN_GERENCIA
+ ip address 10.12.10.1 255.255.255.0
+ ipv6 address FD00:C712:10::1/64
+ no shutdown
+interface Vlan20
+ description Gateway VLAN_SERVIDORES
+ ip address 10.12.20.1 255.255.255.0
+ ipv6 address FD00:C712:20::1/64
+ no shutdown
+interface Vlan30
+ description Gateway VLAN_USUARIOS
+ ip address 10.12.30.1 255.255.255.0
+ ipv6 address FD00:C712:30::1/64
+ no shutdown
+interface Vlan40
+ description Gateway VLAN_WIFI
+ ip address 10.12.40.1 255.255.255.0
+ ipv6 address FD00:C712:40::1/64
+ no shutdown
+exit
+!
+ip route 0.0.0.0 0.0.0.0 10.12.0.1
+!
+! ---------- DHCP (R03) ----------
+ip dhcp excluded-address 10.12.30.1 10.12.30.49
+ip dhcp excluded-address 10.12.30.151 10.12.30.254
+ip dhcp excluded-address 10.12.40.1 10.12.40.49
+ip dhcp pool VLAN30-USUARIOS
+ network 10.12.30.0 255.255.255.0
+ default-router 10.12.30.1
+ dns-server 10.12.20.10
+ip dhcp pool VLAN40-WIFI
+ network 10.12.40.0 255.255.255.0
+ default-router 10.12.40.1
+ dns-server 10.12.20.10
+exit
+!
+! ---------- ACLs (matriz R01-R10 do projeto-logico.md; R10 fica no FW-BORDA) ----------
+ip access-list extended ACL-USUARIOS
+ remark R03 - DHCP e DNS
+ permit udp any any eq bootps
+ permit udp any host 10.12.20.10 eq domain
+ remark R09 - bloqueia SSH e paineis de monitoramento do servidor
+ deny tcp any host 10.12.20.10 eq 22
+ deny tcp any host 10.12.20.10 eq 3000
+ deny tcp any host 10.12.20.10 eq 9090
+ remark R01 e R02 - Solist (web e API)
+ permit tcp any host 10.12.20.10 eq www
+ permit tcp any host 10.12.20.10 eq 443
+ permit tcp any host 10.12.20.10 eq 8000
+ remark R02 - diagnostico (ping) ate o servidor e o gateway
+ permit icmp any host 10.12.20.10 echo
+ permit icmp any host 10.12.30.1
+ remark Respostas a acessos iniciados pela gerencia (R04)
+ permit icmp any 10.12.10.0 0.0.0.255 echo-reply
+ permit tcp any 10.12.10.0 0.0.0.255 established
+ remark R07 - usuarios nao acessam a gerencia
+ deny ip any 10.12.10.0 0.0.0.255
+ remark Demais redes internas bloqueadas
+ deny ip any 10.12.0.0 0.0.255.255
+ remark R06 - navegacao na Internet
+ permit tcp any any eq www
+ permit tcp any any eq 443
+ permit udp any any eq domain
+ remark Negacao padrao
+ deny ip any any
+!
+ip access-list extended ACL-WIFI
+ remark R03 - DHCP e DNS
+ permit udp any any eq bootps
+ permit udp any host 10.12.20.10 eq domain
+ remark R09 - bloqueia SSH e paineis de monitoramento do servidor
+ deny tcp any host 10.12.20.10 eq 22
+ deny tcp any host 10.12.20.10 eq 3000
+ deny tcp any host 10.12.20.10 eq 9090
+ remark R01 e R02 - Solist (web e API)
+ permit tcp any host 10.12.20.10 eq www
+ permit tcp any host 10.12.20.10 eq 443
+ permit tcp any host 10.12.20.10 eq 8000
+ remark R02 - diagnostico (ping) ate o servidor e o gateway
+ permit icmp any host 10.12.20.10 echo
+ permit icmp any host 10.12.40.1
+ remark Respostas a acessos iniciados pela gerencia (R04)
+ permit icmp any 10.12.10.0 0.0.0.255 echo-reply
+ permit tcp any 10.12.10.0 0.0.0.255 established
+ remark R07 - visitantes nao acessam a gerencia
+ deny ip any 10.12.10.0 0.0.0.255
+ remark R08 - Wi-Fi isolado das estacoes
+ deny ip any 10.12.30.0 0.0.0.255
+ remark Demais redes internas bloqueadas
+ deny ip any 10.12.0.0 0.0.255.255
+ remark Wi-Fi sem saida para a Internet (R06 vale so para a VLAN 30)
+ remark Negacao padrao
+ deny ip any any
+!
+ip access-list extended ACL-SERVIDORES
+ remark Respostas do Solist aos clientes (R01, R02, R03)
+ permit tcp host 10.12.20.10 any established
+ permit udp host 10.12.20.10 eq domain any
+ permit icmp host 10.12.20.10 any echo-reply
+ permit icmp any host 10.12.20.1
+ remark Servidor nao inicia conexoes para as redes internas
+ deny ip any 10.12.0.0 0.0.255.255
+ remark R05 - atualizacoes, imagens Docker, DNS e NTP
+ permit tcp any any eq www
+ permit tcp any any eq 443
+ permit udp any any eq domain
+ permit udp any any eq 123
+ remark Negacao padrao
+ deny ip any any
+exit
+!
+interface Vlan20
+ ip access-group ACL-SERVIDORES in
+interface Vlan30
+ ip access-group ACL-USUARIOS in
+interface Vlan40
+ ip access-group ACL-WIFI in
+exit
+!
+! ---------- Gerencia somente por SSH (R04) ----------
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+!
+end
+write memory

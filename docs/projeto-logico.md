@@ -50,7 +50,8 @@ graph TD
 ```
 
 ### Imagens Versionadas (Cisco Packet Tracer)
-* **Topologia Lógica (Packet Tracer):** ![Projeto Lógico Packet Tracer](./imagens/projeto-logico-ct12-2026-12-02.png) *(inserir imagem exportada do Packet Tracer)*
+* **Topologia Lógica (Packet Tracer):** ![Projeto Lógico Packet Tracer](./imagens/projeto-logico-ct12-2026-12-02.png)
+  Arquivo do simulador: [`imagens/projeto-logico-ct12-2026-12-02.pkt`](./imagens/projeto-logico-ct12-2026-12-02.pkt) · configurações dos equipamentos, equivalências de modelos e testes: [`packet-tracer/`](./packet-tracer/README.md)
 * **Diagrama de Segurança e Zonas:** ![Diagrama de Segurança](./imagens/diagrama-seguranca-ct12-2026-12-02.png) *(inserir diagrama de zonas/ACLs)*
 
 ---
@@ -75,6 +76,7 @@ Utiliza-se o bloco privado IPv4 **`10.12.0.0/16`** (onde o segundo octeto `12` i
 | **Switch Core/Dist L3** | SVIs VLAN 10, 20, 30 e 40 | `10.12.10.1/24` (gerência) | `fd00:c712:10::1/64` | Gateway das VLANs 10, 20, 30 e 40 (`.1` em cada rede: `10.12.10.1`, `10.12.20.1`, `10.12.30.1`, `10.12.40.1`). |
 | **SW-ACESSO-01 / 02 / 03** | SVI VLAN 10 | `10.12.10.11` / `.12` / `.13` | `fd00:c712:10::11`..`13` | Gerência exclusivamente via SSH/HTTPS na VLAN 10. |
 | **Controladora Omada** | VLAN 10 | `10.12.10.20/24` | `fd00:c712:10::20/64` | Gerenciamento centralizado dos Switches e AP `WF01`. |
+| **Estação de Gerência** | VLAN 10 | `10.12.10.100/24` | `fd00:c712:10::100/64` | Estação do administrador da rede; origem do acesso SSH aos ativos (R04). |
 | **Access Point (`WF01`)** | Gerência VLAN 10 | `10.12.10.21/24` | `fd00:c712:10::21/64` | Porta em modo Trunk (Gerência VLAN 10 + SSID VLAN 40). |
 | **Servidor Físico Solist** | VLAN 20 (LACP) | `10.12.20.10/24` | `fd00:c712:20::10/64` | Nome DNS interno: `solist.ct12.local`. |
 | **Mesa Coordenação (`1237`)** | VLAN 30 (Reserva) | `10.12.30.37/24` | `fd00:c712:30::37/64` | Reserva DHCP por MAC para o pesquisador/docente. |
@@ -88,7 +90,7 @@ A política de segurança adota o princípio do **privilégio mínimo** (*Defaul
 | Regra | Origem | Destino | Protocolo / Porta | Ação | Finalidade Técnica |
 | :---: | :--- | :--- | :--- | :---: | :--- |
 | **R01** | `VLAN 30` (Estações) e `VLAN 40` (Wi-Fi) | `10.12.20.10` (Servidor Solist) | `TCP 80, 443` | **ALLOW** | Acesso dos navegadores à interface web do Solist, API (`/api/*`) e conexões WebSocket das partidas (`/game/<N>/play`) e equipes (`/team`) via proxy reverso NGINX. Redirecionamento `80 → 443` opcional via `SOLIST_FORCE_HTTPS` (`true` em produção com certificado interno; `false` em homologação HTTP). |
-| **R02** | `VLAN 30` (Estações) e `VLAN 40` (Wi-Fi) | `10.12.20.10` (Servidor Solist) | `TCP 8000` | **ALLOW** | Acesso direto opcional à API de status (`/api/serverInfo`) e diagnóstico técnico; não obrigatório para jogar, pois as partidas (portas internas `8001..800N`) trafegam exclusivamente tuneladas pelo NGINX na regra R01. |
+| **R02** | `VLAN 30` (Estações) e `VLAN 40` (Wi-Fi) | `10.12.20.10` (Servidor Solist) | `TCP 8000`, `ICMP echo` | **ALLOW** | Acesso direto opcional à API de status (`/api/serverInfo`) e diagnóstico técnico; não obrigatório para jogar, pois as partidas (portas internas `8001..800N`) trafegam exclusivamente tuneladas pelo NGINX na regra R01. |
 | **R03** | `VLAN 30` e `VLAN 40` | Gateway / Servidor DNS-DHCP | `UDP/TCP 53`, `UDP 67-68` | **ALLOW** | Obtenção automática de IP (DHCP) e resolução do domínio interno `solist.ct12.local` (DNS). |
 | **R04** | `VLAN 10` (Gerência) | `VLAN 10`, `20`, `30`, `40` | `TCP 22`, `TCP 443`, `UDP 161`, `ICMP` | **ALLOW** | Administração via SSH (`22`), painéis web (`443`), telemetria SNMP (`161`) e diagnóstico (`ICMP`) pela equipe técnica. |
 | **R05** | `VLAN 20` (Servidor Solist) | `WAN` (Internet) | `TCP 80, 443`, `UDP 53`, `UDP 123` | **ALLOW** | Pull de imagens Docker e do código-fonte (HTTPS `443`), atualizações de segurança do Ubuntu pelos repositórios `apt` (HTTP `80`) e sincronização de relógio (NTP) em janela de manutenção. |
@@ -97,6 +99,8 @@ A política de segurança adota o princípio do **privilégio mínimo** (*Defaul
 | **R08** | `VLAN 40` (Wi-Fi) | `VLAN 30` (Estações CT-12) | `ANY` | **DENY** | Isolamento lateral (*Client Isolation*) impedindo que celulares/notebooks no Wi-Fi acessem os desktops fixos. |
 | **R09** | `VLAN 30` e `VLAN 40` | `10.12.20.10` (Servidor Solist) | `TCP 22`, `TCP 3000/9090` | **DENY** | Bloqueia acesso de usuários comuns ao SSH e aos painéis internos de monitoramento (Grafana/Prometheus) do servidor. |
 | **R10** | `WAN` (Externo) | `ANY` (Todas as VLANs) | `ANY` | **DENY** | Bloqueio padrão de entrada externa (o Solist opera com autonomia e privacidade 100% local na rede do laboratório). |
+
+> **Onde cada regra é aplicada:** R01–R03 e R05–R09 são ACLs de entrada nas SVIs do switch L3 (`ACL-USUARIOS` na VLAN 30, `ACL-WIFI` na VLAN 40 e `ACL-SERVIDORES` na VLAN 20); a VLAN 10 não é filtrada e os ativos aceitam gerência apenas por SSH (R04). R10 é uma ACL de entrada na interface WAN do roteador de borda, somada ao NAT/PAT sem redirecionamento de portas. O `ICMP echo` de R02 permite o teste de latência descrito em [`como-testar.md`](../landing-page/como-testar.md). Configurações completas em [`packet-tracer/`](./packet-tracer/README.md).
 
 ---
 

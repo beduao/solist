@@ -1,0 +1,71 @@
+! ============================================================
+! SW-ACESSO-03 (Cisco 2960-24TT) - representa o SG3428XMP Acesso 03 (PoE+)
+! Camada: Acesso
+! ============================================================
+enable
+configure terminal
+hostname SW-ACESSO-03
+no ip domain-lookup
+ip domain-name ct12.local
+enable secret Solist@CT12
+username admin privilege 15 secret Solist@CT12
+!
+vtp mode transparent
+vlan 10
+ name VLAN_GERENCIA
+vlan 30
+ name VLAN_USUARIOS
+vlan 40
+ name VLAN_WIFI
+vlan 99
+ name VLAN_BLACKHOLE
+exit
+!
+interface range FastEthernet0/1 - 16
+ description Estacoes - pontos 1233 a 1248
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! WF01 - Access Point do teto.
+! No Packet Tracer o AccessPoint-PT nao trabalha com tags de VLAN, entao a
+! porta fica em acesso na VLAN 40. No projeto real ela e trunk
+! (gerencia VLAN 10 + SSID na VLAN 40, nativa 99).
+interface FastEthernet0/17
+ description WF01 - Access Point (EAP653 no projeto real, PoE+)
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ no shutdown
+!
+! Portas sem uso: VLAN 99 e desligadas
+interface range FastEthernet0/18 - 24 , GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 99
+ shutdown
+!
+interface GigabitEthernet0/1
+ description Uplink trunk para CORE-L3 (fibra 10G no projeto real)
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,30,40,99
+ switchport nonegotiate
+ no shutdown
+!
+interface Vlan10
+ description Gerencia do switch
+ ip address 10.12.10.13 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.12.10.1
+!
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+!
+end
+write memory

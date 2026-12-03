@@ -1,0 +1,55 @@
+! ============================================================
+! FW-BORDA (Cisco ISR4331) - representa o ER8411 (borda/perimetro)
+! Camada: Borda / Perimetro
+! ============================================================
+enable
+configure terminal
+hostname FW-BORDA
+no ip domain-lookup
+ip domain-name ct12.local
+enable secret Solist@CT12
+username admin privilege 15 secret Solist@CT12
+!
+interface GigabitEthernet0/0/0
+ description WAN - backbone externo (fibra OM3 no projeto real)
+ ip address 203.0.113.1 255.255.255.252
+ ip nat outside
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ description Enlace roteado 10.12.0.0/30 para CORE-L3 (10G SFP+ no projeto real)
+ ip address 10.12.0.1 255.255.255.252
+ ip nat inside
+ no shutdown
+!
+! Rotas: Internet pelo ISP e redes internas pelo switch L3
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+ip route 10.12.0.0 255.255.0.0 10.12.0.2
+!
+! NAT (PAT) das redes internas do CT-12 para a WAN
+access-list 1 remark Redes internas do CT-12
+access-list 1 permit 10.12.0.0 0.0.255.255
+ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
+!
+! R10 - nada iniciado na Internet entra na rede (so respostas)
+ip access-list extended ACL-WAN-IN
+ remark R10 - bloqueio padrao de entrada externa
+ permit tcp any any established
+ permit udp any eq domain any
+ permit udp any eq 123 any
+ permit icmp any any echo-reply
+ deny ip any any
+exit
+interface GigabitEthernet0/0/0
+ ip access-group ACL-WAN-IN in
+exit
+!
+! Gerencia somente por SSH (R04)
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+!
+end
+write memory

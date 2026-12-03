@@ -24,7 +24,7 @@
 | [`imagens/planta-baixa-ct12-2026-12-02.png`](./imagens/planta-baixa-ct12-2026-12-02.png) | Recorte da planta baixa do Laboratório CT-12 (Sala 201) extraído do Termo de Referência: 72,63 m² (7,26 × 10,06 m), 48 bancadas e posição do rack. | Projeto Físico | ✅ |
 | [`imagens/lancamento-cabos-ct12-2026-12-02.png`](./imagens/lancamento-cabos-ct12-2026-12-02.png) ([`.svg`](./imagens/lancamento-cabos-ct12-2026-12-02.svg)) | Lançamento de cabos: ramos de eletroduto a partir do rack (esquerdo 1201–1212, central 1213–1236, direito 1237–1248 e WF01) com a distribuição nos patch panels e switches. | Projeto Físico | ✅ |
 | `imagens/projeto-fisico-omada-2026-12-02.png` | Posicionamento dos equipamentos e mapa de cobertura Wi-Fi gerados no TP-Link Omada Design Hub. | Projeto Físico | ⏳ pendente (exportar do Omada) |
-| `imagens/projeto-logico-ct12-2026-12-02.png` | Topologia lógica em três camadas montada no Cisco Packet Tracer (arquivo `.pkt` em `imagens/`). | Projeto Lógico | ⏳ pendente (Packet Tracer) |
+| [`imagens/projeto-logico-ct12-2026-12-02.png`](./imagens/projeto-logico-ct12-2026-12-02.png) ([`.pkt`](./imagens/projeto-logico-ct12-2026-12-02.pkt)) | Topologia lógica em três camadas montada no Cisco Packet Tracer 8.2.2, com zonas por VLAN; configurações dos equipamentos e testes em [`packet-tracer/`](./packet-tracer/README.md). | Projeto Lógico | ✅ |
 | `imagens/diagrama-seguranca-ct12-2026-12-02.png` | Diagrama de segurança: zonas (Gerência, DMZ/Servidores, Usuários, Wi-Fi, WAN), firewall e regras R01–R10, com ícones Cisco e cores por zona. | Projeto Lógico | ⏳ pendente |
 
 ### Pré-visualização
