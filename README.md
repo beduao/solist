@@ -51,6 +51,12 @@ A implantação local do **Solist** resolve esses três pontos ao explorar um **
 * Infraestrutura de rede ou equipamentos destinados ao prédio **CT-09 (Sala 101)** — este projeto concentra-se exclusivamente no **Laboratório CT-12**.
 * Contratação de link de internet externa com operadoras ou licenças de softwares proprietários pagos.
 
+### Estudo de Viabilidade
+
+* **Possibilidades de implantação:** servidor físico no rack do próprio laboratório (cenário principal, com a rede e o orçamento deste projeto) ou instância em nuvem (EC2), usada para validar a solução antes da compra.
+* **Recursos disponíveis:** o software é livre (GPL-3.0), sem licenciamento, e o investimento em equipamentos está orçado com preços de atas vigentes no PNCP, em [`docs/bom.md`](./docs/bom.md).
+* **Necessidades de comunicação de dados:** 48 estações cabeadas e acesso Wi-Fi, baixa latência dentro da sala, e isolamento entre gerência, servidores, usuários e Wi-Fi.
+
 ---
 
 ## 5. Solução Proposta (Visão Geral)
@@ -63,6 +69,10 @@ Na prática, a nova rede do Laboratório CT-12 funciona de maneira organizada e 
 * **Separação por Zonas de Uso:** A rede divide automaticamente o tráfego em ambientes isolados — um espaço exclusivo para a administração técnica, um espaço protegido para o servidor do **Solist**, a rede cabeada dedicada às 48 estações de pesquisa e uma rede Wi-Fi isolada para dispositivos móveis durante seminários e oficinas.
 * **Acesso Imediato nas Bancadas:** Os pesquisadores abrem o **Solist** diretamente pelo navegador de cada computador, utilizando mouse óptico de precisão, teclado completo e fone de ouvido estéreo individual, sem precisar instalar programas adicionais nem criar contas comerciais.
 
+![Topologia lógica do Laboratório CT-12 no Packet Tracer](./docs/imagens/projeto-logico-ct12-2026-12-02.png)
+
+*Topologia macro: borda com firewall, núcleo L3 e três switches de acesso. Detalhes em [`docs/projeto-logico.md`](./docs/projeto-logico.md).*
+
 ### Benefícios Diretos
 * **Segurança:** O isolamento entre áreas impede que computadores de usuários ou celulares no Wi-Fi acessem as configurações dos equipamentos de rede ou o gerenciamento interno do servidor, enquanto a proteção de borda mantém os dados das oficinas 100% restritos ao ambiente acadêmico.
 * **Velocidade:** Como o servidor está fisicamente dentro da mesma sala e conectado por ligações de alta capacidade, o carregamento da plataforma e a resposta durante as simulações simultâneas ocorrem de forma instantânea, sem atrasos perceptíveis.
@@ -70,6 +80,21 @@ Na prática, a nova rede do Laboratório CT-12 funciona de maneira organizada e 
 * **Facilidade de Gerenciamento:** A administração centralizada dos equipamentos de rede, somada à implantação automatizada do **Solist**, permite monitorar o laboratório em tempo real, restaurar o serviço em poucos minutos e manter toda a operação padronizada.
 
 ---
+
+### Guia Rápido de Implantação
+
+Pré-requisitos: Ubuntu Server 24.04 com Docker Engine e Docker Compose v2.23 ou superior.
+
+```bash
+git clone https://github.com/DCOMP-UFS/lab-redes-turma1-2026-2-repo-beduao.git
+cd lab-redes-turma1-2026-2-repo-beduao/iac
+cp .env.example .env
+docker compose up -d --build
+docker compose ps
+curl -I http://<IP-DO-SERVIDOR>   # esperado: HTTP/1.1 200 OK
+```
+
+O passo a passo completo e os testes de validação estão em [`iac/README.md`](./iac/README.md).
 
 ## 6. Estrutura do Repositório
 

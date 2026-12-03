@@ -1,0 +1,56 @@
+name: Publicar landing-page na Wiki
+
+# Publica o conteudo de /landing-page na Wiki do repositorio a cada push na main.
+# Requisito unico: a Wiki precisa estar habilitada e ter ao menos uma pagina criada
+# (Settings > Features > Wikis, depois "Create the first page" no navegador).
+on:
+  push:
+    branches: [main]
+    paths: ["landing-page/**", ".github/workflows/deploy-wiki.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-wiki
+  cancel-in-progress: true
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+
+      - name: Clonar a Wiki
+        run: |
+          git clone "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.wiki.git" wiki
+
+      - name: Copiar paginas e ajustar links
+        run: |
+          rm -f wiki/*.md
+          cp landing-page/*.md wiki/
+          mv wiki/README.md wiki/Home.md
+          REPO="https://github.com/${{ github.repository }}/tree/main"
+          for f in wiki/*.md; do
+            sed -i \
+              -e 's#\](\./\([A-Za-z0-9._-]*\)\.md)#](\1)#g' \
+              -e "s#\](\.\./docs/#](${REPO}/docs/#g" \
+              -e "s#\](\.\./iac/#](${REPO}/iac/#g" \
+              -e "s#\](\.\./\([A-Za-z0-9._-]*\))#](${REPO}/\1)#g" \
+              "$f"
+          done
+
+      - name: Publicar
+        working-directory: wiki
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada para publicar."
+          else
+            git commit -m "Atualiza a wiki a partir de /landing-page (${GITHUB_SHA::7})"
+            git push
+          fi

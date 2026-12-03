@@ -39,7 +39,25 @@ Para operar com latência inferior a 1 ms na rede local do laboratório (`10.12.
 
 ---
 
-## 4. Vídeo Demonstrativo
+## 4. Requisitos Mínimos de Hardware
+
+| Cenário | Máquina | Observação |
+| :--- | :--- | :--- |
+| **Teste na nuvem** | Ubuntu Server 24.04 LTS com 2 vCPU e 2 GB de RAM (ex.: AWS `t3.small`) e 20 GB de disco | Com 1 GB de RAM (`t3.micro`), é preciso criar 2 GB de swap. |
+| **Laboratório CT-12 (produção)** | Servidor rack 2U, 6 a 8 núcleos, 32 GB de RAM, 2 SSDs de 480 GB em RAID 1 e placa de rede dupla | Cada partida simultânea consome cerca de 100 MB de RAM. |
+| **Estações dos usuários** | Qualquer computador com navegador atual, mouse, teclado e fone | Não há instalação nas estações; o acesso é pelo navegador. |
+
+A lista completa de equipamentos de rede e o orçamento estão em [`docs/bom.md`](../docs/bom.md).
+
+## 5. Manual de Primeiros Passos
+
+1. Abra o navegador em qualquer computador ligado à rede do laboratório (ou use o endereço da demonstração na nuvem).
+2. Digite o endereço do servidor: `http://solist.ct12.local` (ou `http://10.12.20.10`). Na demonstração na nuvem, use `http://ec2-34-203-223-38.compute-1.amazonaws.com`.
+3. Não há login nem cadastro. Escolha um apelido e entre em uma partida.
+4. Abra a mesma página em outro computador (ou em outra aba) para entrar na mesma partida e testar o multiusuário.
+5. Para validar o servidor pelo terminal, siga o roteiro de [**Como Testar o Software**](./como-testar.md).
+
+## 6. Vídeo Demonstrativo
 
 Assista abaixo à demonstração prática do funcionamento do **Solist**, apresentando a proposta pedagógica, a arquitetura em execução no Ubuntu e o teste em tempo real:
 

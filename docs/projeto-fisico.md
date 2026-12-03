@@ -53,6 +53,36 @@ O lançamento segue a norma **ABNT NBR 14565** em arquitetura híbrida (**Fibra 
 
 ---
 
+### Plano de Identificação e Certificação de Cabos
+
+**Identificação (etiquetas).** Todo cabo recebe a mesma etiqueta nas duas pontas, impressa e legível, vinculada ao número do ponto de rede (`TR`) da planta de lançamento:
+
+| Elemento | Padrão da etiqueta | Exemplo |
+| :--- | :--- | :--- |
+| Tomada RJ-45 na bancada | `TR` + número do ponto | `TR1201` |
+| Cabo horizontal Cat6 (tomada → patch panel) | mesmo código nas duas extremidades | `TR1201` |
+| Porta do patch panel | `PP` + painel + porta, ligada ao ponto | `PP01-P01` ↔ `TR1201` |
+| Patch cord (patch panel → switch) | origem → destino | `PP01-P01` → `SW-ACESSO-01 Gi1/0/1` |
+
+Distribuição no rack: `PP01` recebe os pontos `TR1201` a `TR1224`; `PP02` recebe `TR1225` a `TR1248`; `PP03` atende o ponto do ponto de acesso (`WF01`), o servidor e a reserva. As portas dos switches seguem a mesma ordem: `SW-ACESSO-01` atende `TR1201` a `TR1216`, `SW-ACESSO-02` atende `TR1217` a `TR1232` e `SW-ACESSO-03` (PoE+) atende `TR1233` a `TR1248` e o `WF01`.
+
+**Certificação.** Os 49 pontos (48 estações + `WF01`) serão testados, após a instalação, com certificador de campo no modelo *permanent link* para Cat6 (ANSI/TIA-568.2-D). Cada ponto precisa fechar com resultado **PASS** em todos os parâmetros abaixo, e o relatório de cada ponto (PDF ou CSV exportado do certificador) é entregue junto com a obra.
+
+| Parâmetro | O que verifica |
+| :--- | :--- |
+| Mapa de fios (*wiremap*) | pares corretos, sem inversão, curto ou circuito aberto |
+| Comprimento | respeita o limite de 90 m do enlace permanente |
+| Atenuação (*insertion loss*) | perda do sinal ao longo do cabo |
+| NEXT e PS NEXT | paradiafonia na extremidade próxima (interferência entre pares) |
+| ACR-F (FEXT) e PS ACR-F | telediafonia na extremidade distante |
+| Perda de retorno (*return loss*) | reflexão causada por conectores e emendas |
+
+Modelo do relatório (preenchido pela contratada na instalação; este projeto ainda não foi executado, então não há medições):
+
+| Ponto | Comprimento (m) | Mapa de fios | Atenuação | NEXT (pior par) | ACR-F | Perda de retorno | Resultado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TR1201` | — | — | — | — | — | — | — |
+
 ## 4. Layout e Diagrama de Ocupação do Rack de Piso 32U (Escala U)
 
 O layout abaixo é composto por **8 guias de cabo 1U**, **8 placas cegas 1U**, **2 bandejas fixas 1U**, **3 Patch Panels 24p Cat6** (`PP01`, `PP02` e `PP03` para `WF01` e enlaces do servidor), o DIO, os ativos de rede, o servidor físico do Solist, o No-Break senoidal na base e uma **régua PDU 19" de 8 tomadas 20A** (U32), dimensionada para alimentar o roteador, os 4 switches, o servidor com fonte redundante e o kit de ventilação (todos os itens orçados em [`bom.md`](./bom.md)):
